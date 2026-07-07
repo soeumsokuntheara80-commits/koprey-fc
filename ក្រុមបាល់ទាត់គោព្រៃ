@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ក្រុមបាល់ទាត់ គោព្រៃ FC</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    text-align:center;
+}
+
+h1{
+    background:green;
+    color:white;
+    padding:15px;
+    margin:0;
+}
+
+/* -------------------------------------------------- */
+/* កូដ CSS ថ្មីសម្រាប់បង្កើតស៊ុមជុំវិញឈ្មោះប្រធានក្រុម */
+.captain-box {
+    display: inline-block;        /* ធ្វើឱ្យស៊ុមកាត់តម្រូវល្មមតាមប្រវែងអក្សរ */
+    margin-top: 25px;             /* គម្លាតពីចំណងជើងធំខាងលើ */
+    padding: 12px 25px;           /* គម្លាតសាច់ខាងក្នុងពីអក្សរទៅកាន់ស៊ុម */
+    border: 3px solid #008000;    /* បង្កើតស៊ុមទំហំ 3px ពណ៌បៃតង */
+    border-radius: 30px;          /* ធ្វើឱ្យជ្រុងស៊ុមមានរាងមូលស្អាត */
+    background-color: #ffffff;    /* ពណ៌ផ្ទៃខាងក្រោយក្នុងស៊ុមជាពណ៌ស */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* បន្ថែមស្រមោលតិចៗពីខាងក្រោម */
+    color: #333333;               /* ពណ៌អក្សរ */
+    font-size: 1.5rem;            /* ទំហំអក្សរ */
+}
+/* -------------------------------------------------- */
+
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    width:250px;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin:10px 0 5px;
+}
+
+.card h4{
+    margin: 5px 0;
+    color: #555;
+}
+
+.card p{
+    margin-bottom:15px;
+    color: #777;
+}
+
+/* Modal */
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    z-index: 1000;
+}
+
+.modal-content{
+    background:white;
+    width:320px;
+    margin:80px auto;
+    padding:20px;
+    border-radius:10px;
+    position:relative;
+}
+
+.modal-content img{
+    width:100%;
+    height: auto;
+    border-radius:10px;
+}
+
+.close-btn{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+@media(max-width:600px){
+    .card{
+        width:90%;
+    }
+    .modal-content{
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚽ សមាជិកក្រុមបាល់ទាត់ គោព្រៃ FC</h1>
+
+<h2 class="captain-box">ប្រធានក្រុមឈ្មោះ៖ វ៉េត រ៉ាវិត</h2>
+
+<div class="container">
+
+<div class="card" onclick="openModal('សឿម សុគន្ធារ៉ា','https://i.postimg.cc/5tbMgC9f/674285841-1468108485010608-558770969476871133-n.jpg.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង | តួនាទី៖ ខ្សែការពារកណ្ដាល | គ្រាប់បាល់៖ ០')">
+    <img src="https://i.postimg.cc/5tbMgC9f/674285841-1468108485010608-558770969476871133-n.jpgjpg">
+    <h3>សឿម សុគន្ធារ៉ា</h3>
+    <h4>ខ្សែការពារកណ្ដាល</h4>
+    <h4>ពាក់អាវ លេខ 4</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ឆេន ភូឈិត','https://i.postimg.cc/Wb4mF2B7/Screenshot-2026-07-06-233533.png','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង| តួនាទី៖ ខ្សែការពារស្ដាំ | គ្រាប់បាល់៖ ០')">
+    <img src="https://i.postimg.cc/Wb4mF2B7/Screenshot-2026-07-06-233533.png">
+    <h3>ឆេន ភូឈិត</h3>
+    <h4>ខ្សែការពារស្ដាំ</h4>
+    <h4>ពាក់អាវ លេខ 21</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('វ៉េត រ៉ាវិត',https://i.postimg.cc/h4z3J1VP/702844613-2757481667963089-145365469532052824-n.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង| តួនាទី៖ ជាអ្នកចាំទីដៃទី ១ របស់ក្រុម | ការពារគ្រាប់បាល់បានចំនួន៖ ១០០០')">
+    <img src="https://i.postimg.cc/h4z3J1VP/702844613-2757481667963089-145365469532052824-n.jpg">
+    <h3>វ៉េត រ៉ាវិត</h3>
+    <h4>អ្នកចាំទី</h4>
+    <h4>ពាក់អាវ លេខ 1</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ឆាន លីវឹន','https://i.postimg.cc/SNk5whbk/668966925-1285005316296224-2208672031428652381-n.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង | តួនាទី៖ ខ្សែប្រយុទ្ធ | គ្រាប់បាល់៖ ១២')">
+    <img src="https://i.postimg.cc/SNk5whbk/668966925-1285005316296224-2208672031428652381-n.jpg">
+    <h3>ឆាន លីវឹន</h3>
+    <h4>ខ្សែប្រយុទ្ធ</h4>
+    <h4>ពាក់អាវ លេខ 11</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ខេង ចិត្រា','https://i.postimg.cc/Hs3SRvgR/Screenshot-2026-07-06-233319.png','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង | តួនាទី៖ ខ្សែប្រយុទ្ធ| គ្រាប់បាល់៖ ៦')">
+    <img src="https://i.postimg.cc/Hs3SRvgR/Screenshot-2026-07-06-233319.png">
+    <h3>ខេង ចិត្រា</h3>
+    <h4>ខ្សែប្រយុទ្ធ</h4>
+    <h4>ពាក់អាវ លេខ 30</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ហួន វ៉ាន់ដា','https://i.postimg.cc/GtVWyMmt/691097715-1518383486405404-8816566501044596922-n.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១១ ក | តួនាទី៖ ខ្សែប្រយុទ្ធ | គ្រាប់បាល់៖ ៧')">
+    <img src="https://i.postimg.cc/GtVWyMmt/691097715-1518383486405404-8816566501044596922-n.jpg">
+    <h3>ហួន វ៉ាន់ដា</h3>
+    <h4>ខ្សែប្រយុទ្ធ</h4>
+    <h4>ពាក់អាវ លេខ </h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ញ សីហា','https://i.postimg.cc/3Jj1pSN4/737568944-1592426805934801-553849597274706061-n.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ឃ | តួនាទី៖ ខ្សែបម្រើប្រយុទ្ធ | គ្រាប់បាល់៖ ៦')">
+    <img src="https://i.postimg.cc/3Jj1pSN4/737568944-1592426805934801-553849597274706061-n.jpg">
+    <h3>ញ សីហា</h3>
+    <h4>ខ្សែបម្រើប្រយុទ្ធ</h4>
+    <h4>ពាក់អាវ លេខ 69</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('វី សុវណ្ណដា','https://i.postimg.cc/kMSPrm1F/Screenshot-2026-07-06-233146.png','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង | តួនាទី៖ ខ្សែបម្រើ| គ្រាប់បាល់៖ ២')">
+    <img src="https://i.postimg.cc/kMSPrm1F/Screenshot-2026-07-06-233146.png">
+    <h3>វី សុវណ្ណដា</h3>
+    <h4>ខ្សែបម្រើ</h4>
+    <h4>ពាក់អាវ លេខ 17</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ឡួញ ប៊ុនឈឿន','https://i.postimg.cc/nhQPmcv2/3eddcded-23fd-4b16-982c-9293e2724b40.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង | តួនាទី៖ ខ្សែបម្រើ | គ្រាប់បាល់៖ ១')">
+    <img src="https://i.postimg.cc/nhQPmcv2/3eddcded-23fd-4b16-982c-9293e2724b40.jpg">
+    <h3>ឡួញ ប៊ុនឈឿន</h3>
+    <h4>ខ្សែបម្រើ</h4>
+    <h4>ពាក់អាវ លេខ 14</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ស៊ុ មីងហូ','https://images.unsplash.com/photo-1551958219-acbc608c6d77?w=500','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១១  | តួនាទី៖ ខ្សែបម្រើ | គ្រាប់បាល់៖ ៤')">
+    <img src="https://images.unsplash.com/photo-1551958219-acbc608c6d77?w=500">
+    <h3>ស៊ុ មីងហូ</h3>
+    <h4>ខ្សែបម្រើ</h4>
+    <h4>ពាក់អាវ លេខ </h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ហុង ម៉េងតុង','https://i.postimg.cc/gkRh6nMw/Screenshot-2026-07-06-234013.png','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ច | តួនាទី៖ ខ្សែការពារកណ្ដាល | គ្រាប់បាល់៖ ')">
+    <img src="https://i.postimg.cc/gkRh6nMw/Screenshot-2026-07-06-234013.png">
+    <h3>ហុង ម៉េងតុង</h3>
+    <h4>ខ្សែការពារ</h4>
+    <h4>ពាក់អាវ លេខ 5</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('លឹម ឆៃវិន','https://i.postimg.cc/RVvKrMCS/683114755-1656945585450526-664709654974444038-n.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង | តួនាទី៖ ខ្សែការពារស្តាំ | ការពារគ្រាប់បាល់បានចំនួន៖ ')">
+    <img src="https://i.postimg.cc/RVvKrMCS/683114755-1656945585450526-664709654974444038-n.jpg">
+    <h3>លឹម ឆៃវិន</h3>
+    <h4>ខ្សែការពារ</h4>
+    <h4>ពាក់អាវ លេខ 28</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('រឿន ម៉េងលាង','https://i.postimg.cc/90ddd0Wt/703913938-960636803449855-7318120646584234567-n.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ក | តួនាទី៖ ខ្សែការពារ | គ្រាប់បាល់៖ ')">
+    <img src="https://i.postimg.cc/90ddd0Wt/703913938-960636803449855-7318120646584234567-n.jpg">
+    <h3>រឿន ម៉េងលាង</h3>
+    <h4>ខ្សែការពារ</h4>
+    <h4>ពាក់អាវ លេខ 23</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ហ៊ឹម រតនា',https://i.postimg.cc/pdMnZx6G/Screenshot-2026-07-06-233653.png','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១២  | តួនាទី៖ ខ្សែការពារ | គ្រាប់បាល់៖ ០')">
+    <img src="https://i.postimg.cc/pdMnZx6G/Screenshot-2026-07-06-233653.png">
+    <h3>ហ៊ឹម រតនា</h3>
+    <h4>ខ្សែការពារ</h4>
+    <h4>ពាក់អាវ លេខ 2</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ហាង គង','https://i.postimg.cc/fyr9jsxj/737720314-1730807378054978-4304045700729513564-n.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១១ ក | តួនាទី៖ ខ្សែបម្រើ| គ្រាប់បាល់៖ ០')">
+    <img src="https://i.postimg.cc/fyr9jsxj/737720314-1730807378054978-4304045700729513564-n.jpg">
+    <h3>ហាង គួង</h3>
+    <h4>ខ្សែប្រយុទ្ធ</h4>
+    <h4>ពាក់អាវ លេខ 19</h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ចាន់ ភូមិរិន្ធ'https://i.postimg.cc/m2rkNh2W/8355d679-4e4a-487f-b82e-c3bd080baa71.jpg','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១០ ង | តួនាទី៖ ខ្សែបម្រើស្លាប | គ្រាប់បាល់៖ ២')">
+    <img src="https://i.postimg.cc/m2rkNh2W/8355d679-4e4a-487f-b82e-c3bd080baa71.jpg">
+    <h3>ចាន់ ភូមិរិន្ធ</h3>
+    <h4>ខ្សែបម្រើ</h4>
+    <h4>ពាក់អាវ លេខ </h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+<div class="card" onclick="openModal('ភន រិន ','https://images.unsplash.com/photo-1508847154043-be12a62861c1?w=500','ជាសិស្សសិក្សានៅសាលាវិទ្យាល័យសំឡូត រៀនថ្នាក់ទី ១២ | តួនាទី៖ ខ្សែការពារស្តាំ | គ្រាប់បាល់៖ ២')">
+    <img src="https://images.unsplash.com/photo-1508847154043-be12a62861c1?w=500">
+    <h3>ភន រិន </h3>
+    <h4>ខ្សែបម្រើ</h4>
+    <h4>ពាក់អាវ លេខ </h4>
+    <p>ក្លិប៖ វិទ្យាល័យសំឡូត</p>
+</div>
+
+</div>
+
+<div id="playerModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img id="modalImg">
+        <h2 id="modalName"></h2>
+        <p id="modalBio"></p>
+    </div>
+</div>
+
+<script>
+function openModal(name,img,bio){
+    document.getElementById("playerModal").style.display="block";
+    document.getElementById("modalName").innerText=name;
+    document.getElementById("modalImg").src=img;
+    document.getElementById("modalBio").innerText=bio;
+}
+
+function closeModal(){
+    document.getElementById("playerModal").style.display="none";
+}
+
+window.onclick=function(event){
+    let modal=document.getElementById("playerModal");
+    if(event.target==modal){
+        modal.style.display="none";
+    }
+}
+</script>
+
+</body>
+<body>
+     <h2 class="captain-box">រចនាឡើងដោយ សឿម សុគន្ធារ៉ា</h2>
+    <h3 class="captain-box">លេខទូរស័ព្ឬ៖ ០៦៩៦៤៧៥១៤</h3>
+   <h3 class="captain-box">Fb៖ Soeum sokuntheara</h3> 
+   <h3 class="captain-box">telegram៖ @soeum_sokuntheara2009 </h3>
+   <h1> សូមអរគុណនឹងជំរម្រាប់លាដល់អ្នកតាំងអស់គ្នាដែលបានចូលមកទូរស្សនះក្នុងវេបសាយមួយនេះ </h1>
+   <h1>ជូនពរអោយអ្នកទាំងអស់សុខសប្បាយ</h1>
+</body>
+</html>
